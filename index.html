@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elyntra – O Resgate de Rapunzel</title>
+<meta name="description" content="Musical inédito de Luccas Papp. Temporada 2027 no Teatro das Artes, em São Paulo: de 9 de janeiro a 14 de março, sábados e domingos às 14h30.">
+<meta name="theme-color" content="#1b0c2c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elyntra – O Resgate de Rapunzel · Temporada 2027">
+<meta property="og:description" content="De 9 de janeiro a 14 de março de 2027, sábados e domingos às 14h30, no Teatro das Artes (São Paulo). Ingressos na Eventim.">
+<meta property="og:image" content="https://radattos.github.io/elyntra/assets/og-elyntra.jpg">
+<meta property="og:url" content="https://radattos.github.io/elyntra/">
+<link rel="canonical" href="https://radattos.github.io/elyntra/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Kalnia:wdth,wght@100..125,300..700&family=Spectral:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="preload" as="image" href="assets/elenco.webp">
+<style>
+/* Conceito: uma noite de estreia no Último Crepúsculo.
+   Títulos em letra de cartaz art nouveau; rubricas, botões e ingressos na máquina de escrever do roteiro;
+   texto corrido em serifa de livro. Um fio dourado (o da Tecelã) costura a página enquanto se rola.
+   Um só visual, noturno e teatral, que não muda com o tema do aparelho. */
+:root{
+  color-scheme: dark;
+  --night:#150a24; --plum:#22103a; --violet:#5c2d86; --rose:#e7a3c3;
+  --gold:#efc76b; --gold-deep:#c9952f; --cream:#fbf3e3; --paper:#f3e6cc; --ink:#2a1636;
+  --text:#ece2f4; --text-2:#bfaed3; --line:rgba(239,199,107,.26);
+  --f-display:"Kalnia","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Spectral",Georgia,"Times New Roman",serif;
+  --f-mono:"Courier Prime","Courier New",Courier,monospace;
+  --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--text);font:400 18px/1.62 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{position:relative;z-index:2;width:min(1200px,100%);margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+
+/* rubrica: a indicação de cena entre parênteses, como no roteiro */
+.rubrica{margin:0;font:italic 400 16px/1.45 var(--f-mono);color:var(--text-2);max-width:46ch}
+.title{margin:.3em 0 .45em;font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(38px,4.6vw,72px);line-height:1.02;letter-spacing:-.01em;color:var(--cream);text-wrap:balance}
+.title em{font-style:normal;background:linear-gradient(100deg,#f8dd96 10%,#e3a94a 45%,#f6d58a 70%,#c9902f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{margin:0;font:700 12.5px/1.3 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+/* botão em forma de ingresso: dois picotes laterais */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:15px 34px;border:0;cursor:pointer;text-decoration:none;
+  font:700 14px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#2b1503;
+  background:linear-gradient(180deg,#f9e3a3,#e8bb57 55%,#d39d3c);border-radius:6px;
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  transition:transform .25s cubic-bezier(.3,1.4,.5,1),filter .25s}
+.btn:hover{transform:translateY(-2px) rotate(-1.2deg);filter:brightness(1.08)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.ghost{color:var(--cream);background:rgba(21,10,36,.5);box-shadow:inset 0 0 0 1.5px rgba(251,243,227,.55);-webkit-mask:none;mask:none;border-radius:999px;backdrop-filter:blur(4px)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--gold);transform:translateY(-2px)}
+.sec{position:relative;padding-block:clamp(90px,11vw,160px);overflow:clip;scroll-margin-top:60px}
+.js .rv{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv:not(.in){transform:translateY(30px)}
+
+/* ---------- o fio da Tecelã ---------- */
+.fio{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+.fio path{fill:none;stroke:url(#fio-g);stroke-width:1.6;stroke-linecap:round;opacity:.75}
+.fio circle{fill:#ffe3a0;filter:drop-shadow(0 0 6px rgba(255,214,130,.95))}
+
+/* ---------- navegação e aba de ingressos ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:45;background:#1b0c2c}
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;transition:background .35s,box-shadow .35s}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:70px;padding-right:calc(var(--gr) + 86px)}
+.nav-logo{display:block;height:46px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s;pointer-events:none}
+.nav-logo img{height:100%;width:auto}
+.nav.solid{background:rgba(21,10,36,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav.solid .nav-logo{opacity:1;transform:none;pointer-events:auto}
+.nav-links{display:flex;gap:26px;margin:0 0 0 auto;padding:0;list-style:none}
+.nav-links a{position:relative;display:block;padding:10px 0;font:700 12.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--text-2);transition:color .2s}
+.nav-links a:hover,.nav-links a.on{color:var(--cream)}
+.nav-links a.on::before{content:"✦";position:absolute;left:50%;top:-6px;translate:-50% 0;font-size:9px;color:var(--gold)}
+.ribbon{position:fixed;top:0;right:max(22px,calc(env(safe-area-inset-right,0px) + 14px));z-index:50;display:block;text-decoration:none;color:#2b1503;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform:translateY(-14px);animation:ribbonIn 1.1s 2s cubic-bezier(.3,1.4,.5,1) both}
+.ribbon:hover,.ribbon:focus-visible{transform:translateY(0)}
+.rb-in{display:flex;flex-direction:column;align-items:center;gap:12px;width:64px;padding:calc(env(safe-area-inset-top,0px) + 30px) 0 36px;
+  background:linear-gradient(90deg,#c99134,#f8df9c 45%,#e2b04c);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 18px),0 100%)}
+.rb-in svg{width:22px;height:22px}
+.rb-in span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 14px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase}
+@keyframes ribbonIn{from{translate:0 -110%}to{translate:0 0}}
+
+/* ---------- abertura ---------- */
+.hero{position:relative;height:clamp(640px,100vh,1060px);height:clamp(640px,100svh,1060px);overflow:hidden;isolation:isolate;background:#1b0c2c}
+.hero .ly{position:absolute;inset:0;will-change:transform}
+.sky{background:
+  radial-gradient(52% 42% at 50% 64%,rgba(255,216,150,.95),rgba(242,164,186,.62) 38%,rgba(140,72,160,0) 74%),
+  linear-gradient(180deg,#110720 0%,#24103c 30%,#4c2470 55%,#9d5c96 76%,#dc9db3 92%,#f0c7a8 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-logo{position:absolute;z-index:5;margin:0;left:50%;top:clamp(86px,11.5%,140px);width:min(540px,80vw,50vh);width:min(540px,80vw,50svh);translate:-50% 0;filter:drop-shadow(0 8px 28px rgba(20,6,30,.65))}
+.hero-logo img{width:100%;height:auto;animation:logoIn 1.6s 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes logoIn{from{transform:scale(.92);filter:blur(6px) brightness(1.6)}to{transform:none;filter:none}}
+.elenco{position:absolute;z-index:4;left:50%;bottom:0;height:64%;width:auto;max-width:none;translate:-50% 0;animation:castIn 1.8s .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes castIn{from{translate:-50% 7%}to{translate:-50% 0}}
+.mist{z-index:6;background:linear-gradient(180deg,transparent 56%,rgba(27,12,44,.5) 70%,rgba(27,12,44,.9) 84%,#1b0c2c 97%)}
+.hero-info{position:absolute;z-index:8;left:0;right:0;bottom:clamp(24px,4.5%,54px);display:grid;justify-items:center;gap:8px;text-align:center;padding-left:var(--gl);padding-right:var(--gr)}
+.count-chip{display:inline-flex;align-items:center;gap:10px;margin:0 0 2px;padding:6px 14px;border-radius:999px;background:rgba(21,10,36,.55);box-shadow:inset 0 0 0 1px rgba(239,199,107,.45);font:700 12.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.count-chip i{width:7px;height:7px;border-radius:50%;background:#ff8f8f;box-shadow:0 0 0 0 rgba(255,143,143,.7);animation:rec 1.8s infinite}
+@keyframes rec{70%{box-shadow:0 0 0 8px rgba(255,143,143,0)}100%{box-shadow:0 0 0 0 rgba(255,143,143,0)}}
+.hero-date{margin:0;font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(26px,3vw,42px);line-height:1.05;color:var(--cream);text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.hero-where{margin:2px 0 10px;font:700 13px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.drape{position:absolute;top:0;bottom:0;z-index:9;width:52%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,0) 22%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.5)),
+    repeating-linear-gradient(90deg,#24093a 0,#5e2380 24px,#3c1157 40px,#1c062e 60px);
+  box-shadow:inset 0 -60px 60px rgba(0,0,0,.45)}
+.drape::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 10px);opacity:.75}
+.drape.l{left:0;transform-origin:0 50%;animation:openL 2.4s .3s cubic-bezier(.7,0,.2,1) forwards}
+.drape.r{right:0;transform-origin:100% 50%;animation:openR 2.4s .3s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes openL{to{transform:translateX(-50%) scaleX(.6)}}
+@keyframes openR{to{transform:translateX(50%) scaleX(.6)}}
+.valance{position:absolute;z-index:10;top:0;left:0;right:0;height:22px;pointer-events:none;
+  background:radial-gradient(14px 12px at 14px 0,#3c1157 98%,transparent) 0 0/28px 22px repeat-x;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+
+/* ---------- a história ---------- */
+.historia{background:radial-gradient(70% 60% at 85% 0%,rgba(92,45,134,.45),transparent 70%),var(--night)}
+.hist-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,90px);align-items:start}
+.hist-head{display:flex;flex-direction:column}
+.hist-head .title{max-width:13ch}
+.tecela-fig{position:relative;margin:6px 0 calc(-1 * clamp(90px,11vw,160px)) -10px;width:min(330px,76%)}
+.tecela{width:100%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
+.js .tecela-fig{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .tecela-fig:not(.in){transform:translateY(40px)}
+.tecela-fig figcaption{position:absolute;left:84%;bottom:30%;width:max-content;max-width:15ch;font:italic 400 14px/1.4 var(--f-mono);color:var(--text-2)}
+.hist-body p{margin:0 0 1.1em;max-width:62ch}
+.hist-body .lead{font-size:clamp(22px,2.1vw,27px);line-height:1.45;color:var(--cream)}
+.hist-body .lead::first-letter{float:left;font-family:var(--f-display);font-weight:600;font-stretch:110%;font-size:4.3em;line-height:.8;color:var(--gold);margin:.08em .1em 0 0}
+.facts{list-style:none;margin:38px 0 0;padding:26px 0 0;border-top:1px dashed rgba(239,199,107,.4);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.facts li{display:grid;gap:6px;align-content:start}
+.facts b{font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(24px,2.3vw,34px);line-height:1;color:var(--gold)}
+.facts span{font:400 13px/1.4 var(--f-mono);color:var(--text-2)}
+
+/* ---------- personagens: os agradecimentos ---------- */
+.chars{background:linear-gradient(180deg,var(--night),#1d0d31 40%,#120820)}
+.chars-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px}
+.hint{margin:0 0 1em;font:italic 400 14px/1.4 var(--f-mono);color:var(--text-2)}
+.stage{position:relative;z-index:2;margin-top:26px;height:clamp(340px,38vw,560px);padding-left:var(--gl);padding-right:var(--gr)}
+.stage::before{content:"";position:absolute;inset:auto 0 0;height:36%;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(18,8,32,.86) 55%,#120820)}
+.footlights{position:absolute;z-index:4;left:4%;right:4%;bottom:7%;height:16px;pointer-events:none;
+  background:radial-gradient(circle 3.5px,#fff2c8 0,#ffd27a 60%,transparent 70%) 0 50%/38px 16px repeat-x;filter:drop-shadow(0 0 6px rgba(255,205,110,.9))}
+.footlights::after{content:"";position:absolute;left:0;right:0;top:50%;height:60px;translate:0 -60%;background:radial-gradient(60% 100% at 50% 100%,rgba(255,214,140,.18),transparent);}
+.spot{position:absolute;z-index:0;top:-8%;bottom:0;width:clamp(200px,22vw,330px);left:0;translate:-50% 0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,232,180,.24),rgba(255,232,180,.05) 75%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);
+  transition:left .6s cubic-bezier(.3,.8,.2,1),opacity .4s;opacity:0}
+.stage.lit .spot{opacity:1}
+.pool{position:absolute;z-index:1;bottom:5%;width:clamp(200px,22vw,320px);height:70px;left:0;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.4),transparent);transition:left .6s cubic-bezier(.3,.8,.2,1),opacity .4s;opacity:0}
+.stage.lit .pool{opacity:1}
+.lineup{position:relative;z-index:2;height:100%}
+.actor{position:absolute;left:var(--x);bottom:var(--b);height:var(--h);width:calc(var(--h-px,300px) * .42);translate:-50% 0;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;
+  transition:transform .5s cubic-bezier(.3,.8,.2,1),filter .5s;transform-origin:50% 100%;z-index:var(--z,1);min-width:0}
+.actor.back{filter:brightness(.8)}
+.actor img{height:100%;width:auto;max-width:none;pointer-events:none;user-select:none}
+.stage.lit .actor{filter:brightness(.48) saturate(.7)}
+.stage.lit .actor.on{filter:none;transform:translateY(-10px) scale(1.07);z-index:30}
+.actor:focus-visible{outline:none}
+.actor:focus-visible img{filter:drop-shadow(0 0 2px var(--gold)) drop-shadow(0 0 2px var(--gold))}
+.char-info{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 44px;align-items:end;min-height:140px;padding-top:28px}
+.char-info .nm{margin:0;font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(36px,4.4vw,64px);line-height:1;color:var(--cream)}
+.char-info .pp{margin:0 0 8px;font:italic 400 15px/1.3 var(--f-mono);color:var(--gold)}
+.char-info .tx{margin:0;max-width:56ch}
+.char-info.swap>*{animation:swapIn .55s cubic-bezier(.2,.8,.2,1) both}
+.char-info.swap>:nth-child(2){animation-delay:.06s}
+@keyframes swapIn{from{transform:translateY(10px);opacity:.25}to{transform:none;opacity:1}}
+.char-nav{display:none}
+
+/* ---------- temporada ---------- */
+.temporada{background:radial-gradient(60% 70% at 0% 100%,rgba(231,163,195,.16),transparent 70%),radial-gradient(50% 60% at 100% 0%,rgba(92,45,134,.5),transparent 70%),#170b28}
+.temp-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,5vw,80px);align-items:start}
+.temp-info .title{max-width:14ch}
+.when{margin:0 0 24px;font-style:italic;font-size:clamp(22px,2.2vw,28px);line-height:1.3;color:var(--cream)}
+.venue{display:grid;gap:4px;padding:18px 20px;margin:0 0 22px;border:1px dashed rgba(239,199,107,.45);border-radius:6px;background:rgba(255,255,255,.03);font-family:var(--f-mono)}
+.venue b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+.venue span{color:var(--text-2);font-size:14.5px;line-height:1.5}
+.venue a{justify-self:start;margin-top:6px;font-size:14px;font-weight:700;color:var(--gold);text-underline-offset:3px}
+.count{margin:0 0 20px;font:400 15px/1.5 var(--f-mono);color:var(--text-2)}
+.count b{font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:2em;line-height:1;color:var(--gold);vertical-align:-.12em}
+.fine{margin:14px 0 0;font:400 13px/1.5 var(--f-mono);color:var(--text-2)}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(196px,100%),1fr));gap:14px}
+.month{padding:18px 14px 16px;border-radius:10px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(239,199,107,.16)}
+.month h3{margin:0 0 12px;font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:22px;line-height:1;color:var(--cream)}
+.month h3 small{font:700 11px/1 var(--f-mono);letter-spacing:.16em;color:var(--text-2);margin-left:8px}
+.dows,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dows span{font:700 10.5px/1 var(--f-mono);color:var(--text-2);padding-bottom:6px}
+.d{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:5px;font:400 13px/1 var(--f-mono);color:rgba(236,226,244,.36);text-decoration:none}
+a.d{color:#2b1503;font-weight:700;background:linear-gradient(180deg,#f8df9c,#e0ad4c);transition:transform .15s;
+  -webkit-mask:radial-gradient(circle 3px at 50% 0,#0000 95%,#000) top/100% 51% no-repeat,radial-gradient(circle 3px at 50% 100%,#0000 95%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle 3px at 50% 0,#0000 95%,#000) top/100% 51% no-repeat,radial-gradient(circle 3px at 50% 100%,#0000 95%,#000) bottom/100% 51% no-repeat}
+a.d:hover{transform:translateY(-2px) scale(1.08) rotate(-3deg)}
+a.d.mark{background:linear-gradient(180deg,#fff3cf,#f2c66a)}
+a.d.mark::after{content:"";position:absolute;inset:3px;border-radius:3px;box-shadow:inset 0 0 0 1.5px #7a3d9a}
+.d.carn{color:var(--rose);box-shadow:inset 0 0 0 1px rgba(231,163,195,.45)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font:400 13px/1.4 var(--f-mono);color:var(--text-2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:7px}
+.pinoquio{position:absolute;z-index:2;right:-30px;bottom:-40px;width:min(300px,30vw);-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 95%);mask-image:linear-gradient(180deg,#000 60%,transparent 95%);pointer-events:none}
+.js .pinoquio{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .pinoquio:not(.in){transform:translateX(60px)}
+
+/* ---------- retratos: galeria que corre de lado ---------- */
+.fotos{position:relative;background:#120820}
+.pin{position:sticky;top:0;z-index:2;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;align-items:center;gap:clamp(24px,3vw,46px);padding-left:max(var(--gl),calc((100vw - 1200px) / 2 + 20px));padding-right:12vw;will-change:transform}
+.track-head{flex:0 0 min(380px,80vw);display:grid;gap:10px}
+.track-head .title{margin:.1em 0 .1em}
+.credit{margin:0;font:400 13.5px/1.5 var(--f-mono);color:var(--text-2)}
+.arch{flex:0 0 auto;margin:0;display:grid;gap:12px;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit;transform:translateY(var(--dy,0))}
+.arch-img{position:relative;display:block;height:clamp(300px,56vh,560px);aspect-ratio:var(--ar,.75);border-radius:999px 999px 10px 10px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(239,199,107,.55),0 0 0 9px rgba(21,10,36,.9),0 0 0 10px rgba(239,199,107,.25),0 26px 60px rgba(0,0,0,.55)}
+.arch-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.arch:hover .arch-img img,.arch:focus-visible .arch-img img{transform:scale(1.05)}
+.arch:focus-visible{outline:none}
+.arch:focus-visible .arch-img{box-shadow:0 0 0 3px var(--gold),0 26px 60px rgba(0,0,0,.55)}
+.arch>span:last-child{max-width:30ch;font:italic 400 13.5px/1.45 var(--f-mono);color:var(--text-2)}
+.arch>span:last-child b{display:block;font-style:normal;color:var(--gold);letter-spacing:.12em}
+dialog.lb{width:min(1100px,94vw);max-height:94vh;padding:0;border:0;border-radius:12px;background:#120820;color:var(--text);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog.lb::backdrop{background:rgba(10,4,18,.84);backdrop-filter:blur(4px)}
+.lb figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;max-height:94vh}
+.lb img{width:100%;height:auto;max-height:calc(94vh - 64px);object-fit:contain;background:#0d0518}
+.lb figcaption{padding:14px 64px 16px 20px;font:italic 400 15px/1.4 var(--f-mono);color:var(--cream)}
+.lb-btn{position:absolute;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(21,10,36,.78);color:var(--cream);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.lb-btn:hover{background:var(--violet)}
+.lb-btn svg{width:20px;height:20px}
+.lb-close{top:12px;right:12px}.lb-prev{left:12px;top:42%}.lb-next{right:12px;top:42%}
+
+/* ---------- ficha técnica: o programa impresso ---------- */
+.ficha{background:radial-gradient(60% 50% at 50% 40%,rgba(92,45,134,.35),transparent 70%),linear-gradient(180deg,#120820,var(--night))}
+.programa{position:relative;max-width:1060px;margin-inline:auto;padding:clamp(34px,5vw,64px) clamp(22px,5vw,70px);color:var(--ink);border-radius:3px;
+  background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.55),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(160,110,60,.18),transparent 60%),var(--paper);
+  box-shadow:0 2px 0 rgba(0,0,0,.08),0 40px 80px rgba(0,0,0,.55);transform:rotate(-.7deg)}
+.programa::before{content:"";position:absolute;inset:14px;border:1px solid rgba(42,22,54,.35);outline:3px double rgba(42,22,54,.25);outline-offset:4px;pointer-events:none}
+.prog-head{display:grid;justify-items:center;gap:6px;text-align:center;margin-bottom:28px}
+.prog-head .label{color:#7a3d9a;letter-spacing:.42em}
+.prog-head h2{margin:0;font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(34px,4.6vw,60px);line-height:1;color:var(--ink)}
+.prog-head p{margin:0;font:italic 400 15px/1.4 var(--f-mono);color:#5a4566}
+.orn{display:flex;align-items:center;gap:12px;width:min(300px,70%);color:#7a3d9a;font-size:12px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.credits{margin:0;columns:3 230px;column-gap:44px}
+.credits div{break-inside:avoid;padding:9px 0 10px;border-bottom:1px dotted rgba(42,22,54,.35)}
+.credits dt{font:700 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#7a3d9a}
+.credits dd{margin:2px 0 0;font:500 17px/1.35 var(--f-body);color:var(--ink)}
+
+/* ---------- terceiro sinal ---------- */
+.final{background:radial-gradient(60% 80% at 50% 100%,rgba(240,166,176,.22),transparent 70%),var(--night);padding-bottom:clamp(110px,12vw,170px)}
+.final-head{display:grid;justify-items:center;text-align:center;gap:4px;margin-bottom:34px}
+.final-head .rubrica{max-width:none}
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 200px;max-width:1000px;margin-inline:auto;border-radius:16px;
+  background:linear-gradient(120deg,#2b1145,#4a1f6c 55%,#6b2f7f);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(239,199,107,.35)}
+.ticket::before,.ticket::after{content:"";position:absolute;right:200px;width:34px;height:34px;border-radius:50%;background:var(--night);translate:50% 0}
+.ticket::before{top:-17px}.ticket::after{bottom:-17px}
+.tk-main{padding:clamp(26px,4vw,48px);display:grid;gap:18px}
+.tk-main h3{margin:0;font-family:var(--f-display);font-weight:500;font-stretch:100%;font-size:clamp(28px,3.2vw,42px);line-height:1;color:var(--cream)}
+.tk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin:0}
+.tk-fields div{display:grid;gap:2px}
+.tk-fields dt{font:700 10.5px/1.3 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.tk-fields dd{margin:0;font:400 15.5px/1.4 var(--f-mono);color:var(--cream)}
+.tk-stub{display:grid;place-items:center;align-content:center;gap:14px;padding:24px 10px;border-left:2px dashed rgba(239,199,107,.5);transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.ticket:hover .tk-stub{transform:rotate(4deg) translateX(6px)}
+.tk-stub span{writing-mode:vertical-rl;font:700 13px/1 var(--f-mono);letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.tk-stub i{display:block;width:64px;height:110px;background:repeating-linear-gradient(0deg,var(--cream) 0 2px,transparent 2px 5px,var(--cream) 5px 6px,transparent 6px 9px,var(--cream) 9px 12px,transparent 12px 14px);opacity:.75}
+.chapeleiro{position:absolute;z-index:2;left:max(0px,calc(50% - 780px));bottom:0;width:min(330px,26vw);pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 98%);mask-image:linear-gradient(180deg,#000 66%,transparent 98%)}
+.js .chapeleiro{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .chapeleiro:not(.in){transform:translateX(-60px)}
+footer{padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));background:#0e0619;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px;font:400 13.5px/1.6 var(--f-mono);color:var(--text-2)}
+.foot img{height:54px;width:auto}
+.foot p{margin:0}
+.foot a{color:var(--gold)}
+
+/* ---------- telas menores ---------- */
+@media (max-width:1060px){.chapeleiro,.pinoquio{display:none}}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .nav .wrap{height:60px}
+  .nav-logo{height:38px}
+  .hist-grid,.temp-grid{grid-template-columns:minmax(0,1fr)}
+  .tecela-fig{display:none}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{height:auto;padding:0}
+  .spot,.pool{display:none}
+  .footlights{bottom:4%}
+  .stage::before{height:30%}
+  .lineup{height:auto;display:flex;align-items:flex-end;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding:10px 27% 0;scrollbar-width:none}
+  .lineup::-webkit-scrollbar{display:none}
+  .actor{position:relative;left:auto;bottom:auto;translate:none;flex:0 0 46%;width:auto;height:clamp(300px,82vw,420px);margin:0;scroll-snap-align:center}
+  .actor.back{filter:none}
+  .stage.lit .actor{filter:brightness(.55) saturate(.7)}
+  .stage.lit .actor.on{transform:none}
+  .char-info{grid-template-columns:minmax(0,1fr);min-height:200px;padding-top:14px}
+  .char-nav{display:flex;gap:10px;margin-top:10px}
+  .char-nav button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(239,199,107,.4);cursor:pointer}
+  .char-nav svg{width:18px;height:18px}
+  .fotos{height:auto!important}
+  .pin{position:relative;height:auto;display:block;padding-block:clamp(90px,11vw,160px)}
+  .track{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-right:var(--gr);scrollbar-width:none;transform:none!important}
+  .track::-webkit-scrollbar{display:none}
+  .track-head{flex-basis:78vw;scroll-snap-align:start}
+  .arch{scroll-snap-align:center;transform:none}
+  .arch-img{height:auto;width:78vw}
+  .ticket{grid-template-columns:minmax(0,1fr)}
+  .ticket::before,.ticket::after,.tk-stub{display:none}
+  .programa{transform:none}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .ribbon{right:max(14px,calc(env(safe-area-inset-right,0px) + 10px))}
+  .rb-in{width:50px;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 20px) 0 28px}
+  .rb-in span{font-size:11.5px}
+  .rb-in svg{width:18px;height:18px}
+  .nav .wrap{padding-right:calc(var(--gr) + 62px)}
+  .hero-logo{top:clamp(70px,10%,110px);left:calc(50% - 30px);width:min(280px,72vw)}
+  .elenco{height:50%;bottom:13%}
+  .mist{background:linear-gradient(180deg,transparent 48%,rgba(27,12,44,.55) 64%,rgba(27,12,44,.92) 79%,#1b0c2c 87%)}
+  .hero-date{font-size:26px}
+  .hero-where{font-size:11.5px;letter-spacing:.08em}
+  .hero-btns .ghost{display:none}
+  @keyframes openL{to{transform:translateX(-53%) scaleX(.6)}}
+  @keyframes openR{to{transform:translateX(53%) scaleX(.6)}}
+  .tk-fields{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .drape,.valance{display:none}
+  .js .rv:not(.in),.js .tecela-fig:not(.in),.js .pinoquio:not(.in),.js .chapeleiro:not(.in){transform:none}
+  .fotos{height:auto!important}
+  .pin{position:relative;height:auto;display:block;padding-block:120px}
+  .track{overflow-x:auto;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="ribbon" href="https://www.eventim.com.br/artist/teatro-das-artes/elyntra-o-resgate-de-rapunzel-4124018/" target="_blank" rel="noopener" aria-label="Comprar ingressos na Eventim (abre em nova aba)">
+  <span class="rb-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5h18v2a2.5 2.5 0 0 0 0 5v2H3v-2a2.5 2.5 0 0 0 0-5zM15 6.5v11"/></svg><span>Ingressos</span></span>
+</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="#topo" aria-label="Elyntra, voltar ao início"><img src="assets/logo-elyntra.webp" alt=""></a>
+    <ul class="nav-links">
+      <li><a href="#historia">A história</a></li>
+      <li><a href="#personagens">Personagens</a></li>
+      <li><a href="#temporada">Temporada</a></li>
+      <li><a href="#fotos">Fotos</a></li>
+      <li><a href="#ficha">Programa</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main" style="position:relative">
+  <svg class="fio" id="fio" aria-hidden="true"><defs><linearGradient id="fio-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8dd96"/><stop offset=".5" stop-color="#e3a94a"/><stop offset="1" stop-color="#f6d58a"/></linearGradient></defs><path id="fio-p" d=""/><circle id="fio-c" r="4" cx="-20" cy="-20"/></svg>
+
+  <section class="hero" id="topo" aria-label="Elyntra – O Resgate de Rapunzel">
+    <div class="ly sky"></div>
+    <canvas class="ly" id="ly-ceu" aria-hidden="true"></canvas>
+    <canvas class="ly" id="ly-torre" aria-hidden="true"></canvas>
+    <canvas class="ly" id="ly-tranca" aria-hidden="true"></canvas>
+    <h1 class="hero-logo" id="ly-logo"><img src="assets/logo-elyntra.webp" alt="Elyntra – O Resgate de Rapunzel"></h1>
+    <img class="elenco" id="ly-elenco" src="assets/elenco.webp" width="1600" height="1262" alt="O elenco de Elyntra com os figurinos de Branca de Neve, Alice, Dorothy, Pinóquio, Rapunzel, Sofia, Príncipe Cedrico, Chapeleiro, Tecelã, Bruxa Adelaide, Lord Ardus, Nico e Neco">
+    <canvas class="ly" id="ly-faiscas" style="z-index:7" aria-hidden="true"></canvas>
+    <div class="ly mist" id="ly-mist"></div>
+    <div class="hero-info">
+      <p class="count-chip"><i aria-hidden="true"></i><span id="hero-count">Temporada 2027</span></p>
+      <p class="hero-date">De 9 de janeiro a 14 de março</p>
+      <p class="hero-where">Sáb. e dom. · 14h30 · Teatro das Artes · São Paulo</p>
+      <div class="hero-btns">
+        <a class="btn" href="https://www.eventim.com.br/artist/teatro-das-artes/elyntra-o-resgate-de-rapunzel-4124018/" target="_blank" rel="noopener">Comprar ingressos</a>
+        <a class="btn ghost" href="#personagens">Conheça os personagens</a>
+      </div>
+    </div>
+    <div class="valance" aria-hidden="true"></div>
+    <i class="drape l" aria-hidden="true"></i><i class="drape r" aria-hidden="true"></i>
+  </section>
+
+  <section class="sec historia" id="historia">
+    <div class="wrap hist-grid">
+      <div class="hist-head">
+        <p class="rubrica">(A luz sobe devagar. Entra a Tecelã, puxando um fio dourado.)</p>
+        <h2 class="title rv">Onde vivem as histórias quando ninguém está <em>lendo</em>?</h2>
+        <figure class="tecela-fig"><img class="tecela" src="assets/p-tecela.webp" alt="" loading="lazy"><figcaption>A Tecelã, que conta esta história</figcaption></figure>
+      </div>
+      <div class="hist-body rv">
+        <p class="lead">Em Elyntra, o reino onde moram todos os personagens que um dia foram contados. Só que o mundo real anda esquecendo de imaginar, e o reino começou a sumir.</p>
+        <p>Para salvar Elyntra antes do Último Crepúsculo, Branca de Neve reúne Alice, Dorothy e Pinóquio numa missão nada simples: atravessar para o nosso mundo e encontrar Sofia, uma menina que ainda acredita em histórias. Juntos, eles precisam chegar à torre mais alta, onde Rapunzel guarda nos cabelos cada história já escrita.</p>
+        <p>No caminho tem portão que só abre com imaginação, um príncipe perdido com um mapa duvidoso, uma bruxa que reclama de cada degrau e um vilão que prefere páginas em branco. Um musical sobre amizade, coragem e a importância de continuar imaginando.</p>
+        <ul class="facts">
+          <li><b>90</b><span>minutos de espetáculo</span></li>
+          <li><b>Livre</b><span>para todas as idades</span></li>
+          <li><b>6</b><span>canções originais cantadas ao vivo</span></li>
+          <li><b>+12 mil</b><span>espectadores na primeira temporada</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec chars" id="personagens">
+    <div class="wrap chars-head">
+      <div>
+        <p class="rubrica">(Entra todo o elenco para os agradecimentos.)</p>
+        <h2 class="title rv">Quem você vai <em>encontrar</em> em Elyntra</h2>
+      </div>
+      <p class="hint" id="chars-hint">Passe o mouse ou toque em um personagem.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="spot" id="spot"></div>
+      <div class="pool" id="pool"></div>
+      <div class="lineup" id="lineup" role="group" aria-label="Personagens de Elyntra"></div>
+      <div class="footlights" aria-hidden="true"></div>
+    </div>
+    <div class="wrap">
+      <div class="char-info" id="char-info" aria-live="polite">
+        <div><p class="pp" id="ci-papel">(o elenco em cena)</p><p class="nm" id="ci-nome">Elyntra</p></div>
+        <div><p class="tx" id="ci-texto">Treze personagens, entre clássicos que todo mundo conhece e figuras que só existem neste reino.</p>
+          <div class="char-nav"><button type="button" id="ci-prev" aria-label="Personagem anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" id="ci-next" aria-label="Próximo personagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec temporada" id="temporada">
+    <div class="wrap temp-grid">
+      <div class="temp-info rv">
+        <p class="rubrica">(Abre a bilheteria.)</p>
+        <h2 class="title">18 sessões até <em>14 de março</em></h2>
+        <p class="when">Sábados e domingos, às 14h30, a partir de 9 de janeiro de 2027</p>
+        <div class="venue">
+          <b>Teatro das Artes</b>
+          <span>Sala Principal<br>Av. Rebouças, 3970, loja 409 · Pinheiros · São Paulo</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Teatro%20das%20Artes%20Av.%20Rebou%C3%A7as%203970%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar →</a>
+        </div>
+        <p class="count" id="countdown"></p>
+        <a class="btn" href="https://www.eventim.com.br/artist/teatro-das-artes/elyntra-o-resgate-de-rapunzel-4124018/" target="_blank" rel="noopener">Escolher a sessão</a>
+        <p class="fine">Venda oficial pela Eventim. Toque em qualquer data dourada para comprar.</p>
+      </div>
+      <div>
+        <div class="months" id="months"></div>
+        <div class="legend"><span><i style="background:linear-gradient(180deg,#f8df9c,#e0ad4c)"></i>Sessão às 14h30</span><span><i style="background:#fff3cf;box-shadow:inset 0 0 0 1.5px #7a3d9a"></i>Estreia e última sessão</span><span><i style="box-shadow:inset 0 0 0 1px rgba(231,163,195,.6)"></i>Carnaval, sem sessão</span></div>
+      </div>
+    </div>
+    <img class="pinoquio" src="assets/p-pinoquio.webp" alt="" loading="lazy">
+  </section>
+
+  <section class="fotos" id="fotos" style="scroll-margin-top:0">
+    <div class="pin">
+      <div class="track" id="track">
+        <div class="track-head">
+          <p class="rubrica">(Flash! Todo mundo sorrindo.)</p>
+          <h2 class="title">Retratos de <em>Elyntra</em></h2>
+          <p class="credit">Fotos oficiais de Fernando Tavares. Toque numa foto para ampliar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ficha" id="ficha">
+    <div class="wrap">
+      <article class="programa rv">
+        <header class="prog-head">
+          <p class="label">Programa</p>
+          <h2>Ficha técnica</h2>
+          <p>(Quem faz Elyntra acontecer, nos palcos e nas coxias.)</p>
+          <span class="orn" aria-hidden="true">✦</span>
+        </header>
+        <dl class="credits" id="credits"></dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec final" id="ingressos">
+    <img class="chapeleiro" src="assets/p-chapeleiro.webp" alt="" loading="lazy">
+    <div class="wrap">
+      <div class="final-head">
+        <p class="rubrica">(Terceiro sinal. As luzes da plateia se apagam.)</p>
+        <h2 class="title rv">Seu lugar em <em>Elyntra</em> está esperando</h2>
+      </div>
+      <div class="ticket rv">
+        <div class="tk-main">
+          <h3>Elyntra – O Resgate de Rapunzel</h3>
+          <dl class="tk-fields">
+            <div><dt>Local</dt><dd>Teatro das Artes, Sala Principal</dd></div>
+            <div><dt>Cidade</dt><dd>São Paulo · Pinheiros</dd></div>
+            <div><dt>Temporada</dt><dd>09/01 a 14/03/2027</dd></div>
+            <div><dt>Sessões</dt><dd>Sáb. e dom., 14h30</dd></div>
+          </dl>
+          <div><a class="btn" href="https://www.eventim.com.br/artist/teatro-das-artes/elyntra-o-resgate-de-rapunzel-4124018/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5h18v2a2.5 2.5 0 0 0 0 5v2H3v-2a2.5 2.5 0 0 0 0-5zM15 6.5v11"/></svg>Comprar na Eventim</a></div>
+        </div>
+        <div class="tk-stub" aria-hidden="true"><span>Admite um Elyntrer</span><i></i></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo-elyntra.webp" alt="Elyntra – O Resgate de Rapunzel" loading="lazy">
+    <p>Texto, direção e letras de Luccas Papp<br>Realização: Ministério da Cultura e LPB Produções</p>
+    <p>Ingressos: <a href="https://www.eventim.com.br/artist/teatro-das-artes/elyntra-o-resgate-de-rapunzel-4124018/" target="_blank" rel="noopener">Eventim</a><br>Teatro das Artes · São Paulo</p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+  <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+document.documentElement.classList.add('js');
+const $ = (s, r = document) => r.querySelector(s);
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE = window.matchMedia('(pointer: fine)').matches;
+const WIDE = () => window.matchMedia('(min-width: 861px)').matches;
+const EVENTIM = 'https://www.eventim.com.br/artist/teatro-das-artes/elyntra-o-resgate-de-rapunzel-4124018/';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- dados ---------- */
+// Da esquerda para a direita na fila de agradecimento: pares na frente, ímpares atrás.
+const CHARS = [
+  ['nico', 'Nico', 'lacaio do príncipe', 'Vive corrigindo o chefe e jura que existe disco voador em Elyntra.'],
+  ['tecela', 'Tecelã', 'a narradora de Elyntra', 'Tece os fios de todas as histórias do reino e conhece a profecia do Último Crepúsculo.'],
+  ['dorothy', 'Dorothy', 'a mais sincera do grupo', 'Adolescente sem paciência para drama, sempre pronta para dizer o que todo mundo está pensando.'],
+  ['principe', 'Príncipe Cedrico', 'o príncipe perdido', 'Galante, pomposo e guiado por um mapa que ele mesmo desenhou. O que pode dar errado?'],
+  ['branca', 'Branca de Neve', 'a líder da missão', 'Dramática, vaidosa e corajosa: é ela quem atravessa para o nosso mundo em busca da menina da profecia.'],
+  ['pinoquio', 'Pinóquio', 'o sincero até demais', 'Em tratamento contra a mentira, agora fala verdades demais, e quase sempre na hora errada.'],
+  ['sofia', 'Sofia', 'a menina do mundo real', 'Adora histórias, mas sente que ninguém a enxerga por isso. Até o dia em que Elyntra precisa dela.'],
+  ['chapeleiro', 'Chapeleiro', 'o showman escondido', 'Sumiu atrás do Portão do Ardus. Só precisa de um bom motivo para voltar a sapatear.'],
+  ['rapunzel', 'Rapunzel', 'a guardiã das histórias', 'Guarda nos cabelos todas as histórias já contadas, e não está esperando ninguém para salvá-la.'],
+  ['bruxa', 'Bruxa Adelaide', 'a bruxa da torre', 'Cuida de Rapunzel reclamando de cada degrau. Debochada por fora, bem mais doce por dentro.'],
+  ['alice', 'Alice', 'a sonhadora', 'Vive no mundo da lua, fala de outras dimensões e conhece todos os caminhos tortos.'],
+  ['ardus', 'Lord Ardus', 'o senhor da torre mais alta', 'Cansado de ver as histórias esquecidas, decidiu deixar Elyntra desaparecer no Último Crepúsculo.'],
+  ['neco', 'Neco', 'lacaio do príncipe', 'Fiel ao Príncipe Cedrico e perdidamente apaixonado pela Branca de Neve.'],
+];
+const SESSOES = ['2027-01-09','2027-01-10','2027-01-16','2027-01-17','2027-01-23','2027-01-24','2027-01-30','2027-01-31','2027-02-13','2027-02-14','2027-02-20','2027-02-21','2027-02-27','2027-02-28','2027-03-06','2027-03-07','2027-03-13','2027-03-14'];
+const CARNAVAL = ['2027-02-06','2027-02-07'];
+const ESTREIA = new Date('2027-01-09T14:30:00-03:00');
+const FIM = new Date('2027-03-14T17:00:00-03:00');
+const FOTOS = [
+  [219, 'Branca de Neve, Alice, Dorothy, Pinóquio, Sofia, Rapunzel e o Príncipe Cedrico', 1.0],
+  [168, 'Rapunzel e a Bruxa Adelaide', .75],
+  [186, 'Alice e o Chapeleiro', .75],
+  [159, 'A Tecelã, Sofia e Lord Ardus', .75],
+  [177, 'Nico e Neco', .75],
+  [198, 'Dorothy, o Chapeleiro, Alice, Branca de Neve, Sofia e Pinóquio', .75],
+  [189, 'Rapunzel e o Príncipe Cedrico', .75],
+  [183, 'Dorothy e Pinóquio', .75],
+  [172, 'A Bruxa Adelaide, Rapunzel e Lord Ardus', .75],
+  [156, 'Rapunzel e Sofia', .75],
+  [220, 'Alice, Pinóquio, a Tecelã, Branca de Neve e Dorothy', 1.0],
+  [149, 'Sofia e Branca de Neve', .75],
+];
+const FICHA = [
+  ['Texto, direção geral e letras', 'Luccas Papp'], ['Assistência de direção', 'Letícia Monezi'], ['Trilha sonora', 'Pedro Lemos'],
+  ['Produção e gravação da trilha', 'Victor Hugo Gal e Gustavo Iandoli'], ['Preparação vocal', 'Eduardo Frena'], ['Coreografias', 'Laura Binder e Renata Schneider'],
+  ['Figurinos', 'Thaís Boneville'], ['Cenografia e cenotecnia', 'Evas Carretero'], ['Visagismo', 'Laura Tonetti'], ['Iluminação', 'Gustavo Gonçalo'],
+  ['Operação de luz', 'Jackson Oliveira'], ['Técnico de áudio', 'Juscimar Pina'], ['Direção de palco', 'Martins Silva'], ['Gestão de produção', 'Guilherme Bernardino'],
+  ['Produção de elenco e executiva', 'Richard Lake'], ['Produção executiva', 'Isadora Schubert'], ['Equipe de produção', 'Guilherme Shuet, Luccas Franzi, Gustavo Carraresi e Nicole Casavecchia'],
+  ['Hostess artística', 'Bianca Ricco'], ['Assessoria de imprensa', 'Adriana Balsanelli e Renato Fernandes'], ['Fotos', 'Fernando Tavares'], ['Design gráfico', 'Raphael Ruas'],
+  ['Conteúdo digital', 'Hitallo Alca, Laura Binder e Renata Schneider'], ['Redes sociais', 'Agência Philar'], ['Realização', 'Ministério da Cultura e LPB Produções'],
+];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* ---------- contagem para a estreia ---------- */
+(function contagem() {
+  const now = new Date();
+  const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dias = Math.round((new Date(2027, 0, 9) - t0) / 86400000);
+  const hc = $('#hero-count'), cd = $('#countdown');
+  if (now < ESTREIA) {
+    hc.textContent = dias > 1 ? `Estreia em ${dias} dias` : dias === 1 ? 'Estreia amanhã' : 'Estreia hoje, 14h30';
+    cd.replaceChildren();
+    if (dias >= 1) { cd.append('Faltam '); cd.append(el('b', '', String(dias))); cd.append(dias === 1 ? ' dia para a estreia.' : ' dias para a estreia.'); }
+    else cd.textContent = 'A estreia é hoje, às 14h30.';
+  } else if (now <= FIM) { hc.textContent = 'Em cartaz'; cd.textContent = 'Em cartaz até 14 de março. Garanta o seu lugar.'; }
+  else { hc.textContent = 'Temporada 2027'; cd.textContent = 'A temporada 2027 terminou. Obrigado, Elyntrers!'; }
+})();
+
+/* ---------- cenário do topo: céu, montanhas, torres e a trança de Rapunzel ---------- */
+const cvCeu = $('#ly-ceu'), cvTorre = $('#ly-torre'), cvTr = $('#ly-tranca'), cvF = $('#ly-faiscas');
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.max(1, Math.round(r.width * d)); cv.height = Math.max(1, Math.round(r.height * d));
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, r.width, r.height];
+}
+function rng(seed) { let s = seed % 2147483647; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; }
+function desenhaCeu() {
+  const [c, W, H] = fit(cvCeu); const R = rng(17);
+  const n = Math.round((W * H) / 4200);
+  for (let i = 0; i < n; i++) {
+    const y = Math.pow(R(), 1.7) * H * 0.62, x = R() * W, r = R() * 1.1 + 0.3, a = (1 - y / (H * 0.62)) * (0.35 + R() * 0.6);
+    c.fillStyle = `rgba(255,244,222,${a.toFixed(3)})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  }
+  [
+    { base: 0.68, amp: 0.12, cor: '#b984b9', a: 0.42, s: 5, neve: 'rgba(255,232,214,.7)' },
+    { base: 0.75, amp: 0.1, cor: '#734090', a: 0.68, s: 13, neve: 'rgba(255,214,200,.32)' },
+    { base: 0.84, amp: 0.07, cor: '#3a1a52', a: 1, s: 29 },
+  ].forEach((sr) => {
+    const Rr = rng(sr.s), p = [Rr() * 6, Rr() * 6, Rr() * 6];
+    const yAt = (x) => { const t = x / W; return H * (sr.base - sr.amp * (0.55 * Math.sin(t * 5.3 + p[0]) + 0.3 * Math.sin(t * 12.1 + p[1]) + 0.15 * Math.abs(Math.sin(t * 27 + p[2])) + 0.35)); };
+    c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 6; x += 6) c.lineTo(x, yAt(x)); c.lineTo(W, H); c.closePath();
+    c.globalAlpha = sr.a; c.fillStyle = sr.cor; c.fill(); c.globalAlpha = 1;
+    if (sr.neve) { c.beginPath(); for (let x = 0; x <= W + 6; x += 6) { const y = yAt(x); x ? c.lineTo(x, y) : c.moveTo(x, y); } c.strokeStyle = sr.neve; c.lineWidth = 1.4; c.stroke(); }
+  });
+}
+function torre(c, cx, baseY, w, h, cor, luz) {
+  const topo = baseY - h, tw = w * 0.84, bw = tw * 1.3, bh = w * 0.34;
+  c.fillStyle = cor;
+  c.beginPath(); c.moveTo(cx - w / 2, baseY); c.lineTo(cx - tw / 2, topo); c.lineTo(cx + tw / 2, topo); c.lineTo(cx + w / 2, baseY); c.closePath(); c.fill();
+  c.fillRect(cx - bw / 2, topo - bh, bw, bh);
+  const n = 5, cw = bw / (n * 2 - 1);
+  for (let i = 0; i < n; i++) c.fillRect(cx - bw / 2 + i * cw * 2, topo - bh - cw * 0.9, cw, cw * 0.9);
+  const tb = topo - bh - cw * 0.9;
+  c.beginPath(); c.moveTo(cx - bw * 0.46, tb); c.quadraticCurveTo(cx - bw * 0.12, tb - w * 0.9, cx, tb - w * 2.1); c.quadraticCurveTo(cx + bw * 0.12, tb - w * 0.9, cx + bw * 0.46, tb); c.closePath(); c.fill();
+  c.fillRect(cx - 0.75, tb - w * 2.8, 1.5, w * 0.7);
+  c.beginPath(); c.moveTo(cx + 0.75, tb - w * 2.8); c.lineTo(cx + w * 0.5, tb - w * 2.65); c.lineTo(cx + 0.75, tb - w * 2.5); c.fill();
+  let janela = null;
+  if (luz) {
+    const wy = topo + w * 0.55, ww = w * 0.24, wh = w * 0.44;
+    const g = c.createRadialGradient(cx, wy + wh / 2, 1, cx, wy + wh / 2, w * 1.4);
+    g.addColorStop(0, 'rgba(255,214,130,.55)'); g.addColorStop(1, 'rgba(255,214,130,0)');
+    c.fillStyle = g; c.fillRect(cx - w * 1.5, wy - w, w * 3, w * 3);
+    c.fillStyle = '#ffd98a'; c.beginPath(); c.moveTo(cx - ww / 2, wy + wh); c.lineTo(cx - ww / 2, wy + ww / 2); c.arc(cx, wy + ww / 2, ww / 2, Math.PI, 0); c.lineTo(cx + ww / 2, wy + wh); c.closePath(); c.fill();
+    janela = { x: cx, y: wy + wh, w };
+  }
+  c.fillStyle = 'rgba(255,214,140,.7)';
+  for (let i = 1; i <= 3; i++) c.fillRect(cx - w * 0.06 + (i % 2 ? -w * 0.12 : w * 0.12), topo + h * (0.25 + i * 0.17), w * 0.1, w * 0.16);
+  return janela;
+}
+let JAN = null, TH = 0;
+function desenhaTorres() {
+  const [c, W, H] = fit(cvTorre);
+  const k = Math.max(0.62, Math.min(1.25, H / 900));
+  const g = c.createLinearGradient(0, H * 0.2, 0, H);
+  g.addColorStop(0, '#2f1548'); g.addColorStop(1, '#1c0b2e');
+  JAN = torre(c, W * (W < 700 ? 0.12 : 0.17), H * 0.84, 62 * k, H * 0.6, g, true);
+  torre(c, W * 0.8, H * 0.82, 44 * k, H * 0.3, g, false);
+  torre(c, W * 0.865, H * 0.84, 54 * k, H * 0.42, g, true);
+  torre(c, W * 0.925, H * 0.85, 38 * k, H * 0.24, g, false);
+  c.fillStyle = g; c.fillRect(W * 0.78, H * 0.8, W * 0.17, H * 0.2);
+}
+// a trança desce da janela da torre; as histórias saem dela
+let tctx = null;
+function pontoTranca(s, t) {
+  const x0 = JAN.x, y0 = JAN.y, y2 = TH * 0.86, x2 = JAN.x + JAN.w * 1.3;
+  const sw = Math.sin(t * 0.7) * JAN.w * 0.35 * s;
+  const cx = JAN.x + JAN.w * 1.9 + sw * 0.5, cy = y0 + (y2 - y0) * 0.45;
+  const u = 1 - s;
+  return [u * u * x0 + 2 * u * s * cx + s * s * (x2 + sw), u * u * y0 + 2 * u * s * cy + s * s * y2];
+}
+function desenhaTranca(t) {
+  if (!tctx || !JAN) return;
+  const r = cvTr.getBoundingClientRect(); tctx.clearRect(0, 0, r.width, r.height);
+  const n = 52, w0 = JAN.w * 0.2;
+  tctx.save(); tctx.shadowColor = 'rgba(255,205,110,.55)'; tctx.shadowBlur = 10;
+  for (let i = 0; i < n; i++) {
+    const s = i / n, [x, y] = pontoTranca(s, t), [x2, y2] = pontoTranca(Math.min(1, s + 1 / n), t);
+    const ang = Math.atan2(y2 - y, x2 - x), w = w0 * (1 - s * 0.45);
+    tctx.save(); tctx.translate(x, y); tctx.rotate(ang + (i % 2 ? 0.55 : -0.55));
+    const g = tctx.createLinearGradient(0, -w, 0, w); g.addColorStop(0, '#8e521c'); g.addColorStop(0.5, '#f4c86c'); g.addColorStop(1, '#9a5d22');
+    tctx.fillStyle = g; tctx.beginPath(); tctx.ellipse(0, 0, w * 1.25, w * 0.62, 0, 0, Math.PI * 2); tctx.fill(); tctx.restore();
+  }
+  tctx.shadowBlur = 0;
+  for (let i = 5; i < n; i += 8) {
+    const [x, y] = pontoTranca(i / n, t), off = (i % 16 === 5 ? 1 : -1) * w0 * 0.7, cor = i % 3 ? '#fff4f8' : '#f2a9c8';
+    tctx.fillStyle = cor;
+    for (let p = 0; p < 5; p++) { const a = p * 1.2566; tctx.beginPath(); tctx.arc(x + off + Math.cos(a) * w0 * 0.42, y + Math.sin(a) * w0 * 0.42, w0 * 0.3, 0, 7); tctx.fill(); }
+    tctx.fillStyle = '#f6c84f'; tctx.beginPath(); tctx.arc(x + off, y, w0 * 0.22, 0, 7); tctx.fill();
+  }
+  const [ex, ey] = pontoTranca(1, t);
+  tctx.fillStyle = '#c97fb0'; tctx.beginPath(); tctx.moveTo(ex - w0, ey); tctx.lineTo(ex + w0, ey); tctx.lineTo(ex, ey + w0 * 2.2); tctx.closePath(); tctx.fill();
+  tctx.restore();
+}
+
+/* ---------- histórias subindo: letras douradas que saem da trança ---------- */
+const LETRAS = 'ELYNTRAelyntraSofiaRapunzelerauma✦✧'.split('');
+let fctx = null, FW = 0, FH = 0, parts = [], relogio = 0;
+function novaParte(inicio) {
+  const daTranca = JAN && Math.random() < 0.55;
+  let x, y;
+  if (daTranca) { [x, y] = pontoTranca(0.15 + Math.random() * 0.8, relogio); }
+  else { x = FW * (0.15 + Math.random() * 0.7); y = FH * (0.72 + Math.random() * 0.3); }
+  if (inicio) y -= Math.random() * FH * 0.4;
+  return { x, y, v: 14 + Math.random() * 24, dx: daTranca ? 6 + Math.random() * 14 : (Math.random() - 0.5) * 8,
+    s: 11 + Math.random() * 12, ch: LETRAS[(Math.random() * LETRAS.length) | 0], life: inicio ? Math.random() * 5 : 0, max: 6 + Math.random() * 6, ph: Math.random() * 6.3 };
+}
+const quantas = () => Math.round(Math.min(70, Math.max(22, FW / 22)));
+
+/* ---------- parallax e quadro de animação ---------- */
+const hero = $('.hero'), L = { ceu: cvCeu, torre: cvTorre, tr: cvTr, logo: $('#ly-logo'), elenco: $('#ly-elenco'), mist: $('#ly-mist') };
+let px = 0, py = 0, tx = 0, ty = 0, heroOn = true, last = 0;
+if (FINE && !REDUCE) hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; });
+hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+function frame(t) {
+  requestAnimationFrame(frame);
+  if (!heroOn || document.hidden) { last = t; return; }
+  const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+  if (!REDUCE) relogio += dt;
+  px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+  const sy = Math.min(window.scrollY, hero.offsetHeight);
+  if (!REDUCE) {
+    const torreT = `translate3d(${px * -13}px, ${py * -7 + sy * 0.24}px, 0)`;
+    L.ceu.style.transform = `translate3d(${px * -6}px, ${py * -4 + sy * 0.32}px, 0)`;
+    L.torre.style.transform = torreT; L.tr.style.transform = torreT;
+    L.logo.style.transform = `translate3d(${px * -8}px, ${py * -6 + sy * 0.38}px, 0)`;
+    L.logo.style.opacity = String(Math.max(0, 1 - sy / (hero.offsetHeight * 0.55)));
+    L.elenco.style.transform = `translate3d(${px * 16}px, ${py * 6 + sy * 0.12}px, 0)`;
+    L.mist.style.transform = `translate3d(${px * 24}px, ${py * 8}px, 0)`;
+    desenhaTranca(relogio);
+  }
+  if (!fctx) return;
+  fctx.clearRect(0, 0, FW, FH);
+  const alvo = quantas();
+  while (parts.length < alvo) parts.push(novaParte(false));
+  if (parts.length > alvo) parts.length = alvo;
+  fctx.textAlign = 'center'; fctx.shadowColor = 'rgba(250,205,120,.85)'; fctx.shadowBlur = 10; fctx.fillStyle = '#f8d78f';
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    if (!REDUCE) { p.life += dt; p.y -= p.v * dt; p.x += p.dx * dt + Math.sin(relogio * 0.9 + p.ph) * 0.25; }
+    if (p.life > p.max || p.y < -20) { parts[i] = novaParte(false); continue; }
+    fctx.globalAlpha = Math.sin(Math.PI * Math.min(1, p.life / p.max)) * 0.85;
+    fctx.font = `italic 400 ${p.s}px "Spectral", Georgia, serif`;
+    fctx.fillText(p.ch, p.x + px * 10, p.y);
+  }
+  fctx.globalAlpha = 1; fctx.shadowBlur = 0;
+}
+function montaCena() {
+  desenhaCeu(); desenhaTorres();
+  const tr = fit(cvTr); tctx = tr[0]; TH = tr[2];
+  const ff = fit(cvF); fctx = ff[0]; FW = ff[1]; FH = ff[2];
+  parts = []; for (let i = 0; i < quantas(); i++) parts.push(novaParte(true));
+  desenhaTranca(relogio);
+}
+montaCena();
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(hero);
+requestAnimationFrame(frame);
+
+/* ---------- navegação e revelações ---------- */
+const nav = $('#nav');
+const links = [...document.querySelectorAll('.nav-links a')];
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv, .tecela-fig, .pinoquio, .chapeleiro').forEach((x) => rv.observe(x));
+} else document.querySelectorAll('.rv, .tecela-fig, .pinoquio, .chapeleiro').forEach((x) => x.classList.add('in'));
+
+/* ---------- personagens: a fila de agradecimento ---------- */
+const lineup = $('#lineup'), stage = $('#stage'), info = $('#char-info');
+const btns = CHARS.map(([id, nome, papel], i) => {
+  const b = el('button', 'actor'); b.type = 'button';
+  b.setAttribute('aria-label', `${nome}, ${papel}`); b.setAttribute('aria-pressed', 'false');
+  const frente = i % 2 === 0, meio = 6 - Math.abs(6 - i);
+  b.classList.toggle('back', !frente);
+  b.style.setProperty('--x', (8 + 7 * i) + '%'); b.style.setProperty('--b', frente ? '0%' : '27%'); b.style.setProperty('--h', frente ? '86%' : '70%');
+  b.style.setProperty('--z', String(frente ? 10 + meio : 1 + meio));
+  const img = el('img'); img.src = `assets/p-${id}.webp`; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+  b.append(img); lineup.append(b); return b;
+});
+let ativo = -1, tocou = false, timer = 0;
+function luz() { if (ativo < 0) return; const r = btns[ativo].getBoundingClientRect(), sr = stage.getBoundingClientRect(); const x = r.left + r.width / 2 - sr.left; $('#spot').style.left = x + 'px'; $('#pool').style.left = x + 'px'; }
+function alturas() { const h = stage.getBoundingClientRect().height; btns.forEach((b, i) => b.style.setProperty('--h-px', (h * (i % 2 ? 0.7 : 0.86)) + 'px')); luz(); }
+alturas();
+function mostra(i, rolar) {
+  ativo = (i + CHARS.length) % CHARS.length;
+  const [, nome, papel, texto] = CHARS[ativo];
+  stage.classList.add('lit');
+  btns.forEach((b, j) => { const on = j === ativo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  luz();
+  $('#ci-nome').textContent = nome; $('#ci-papel').textContent = `(${papel})`; $('#ci-texto').textContent = texto;
+  info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+  const b = btns[ativo];
+  if (rolar && !WIDE()) lineup.scrollTo({ left: b.offsetLeft - (lineup.clientWidth - b.offsetWidth) / 2, behavior: REDUCE ? 'auto' : 'smooth' });
+}
+function parar() { tocou = true; clearInterval(timer); }
+btns.forEach((b, i) => {
+  if (FINE) b.addEventListener('pointerenter', () => { parar(); if (WIDE()) mostra(i, false); });
+  b.addEventListener('click', () => { parar(); mostra(i, true); });
+  b.addEventListener('focus', () => { if (WIDE()) mostra(i, false); });
+});
+lineup.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  e.preventDefault(); parar();
+  const i = (Math.max(0, ativo) + (e.key === 'ArrowRight' ? 1 : -1) + CHARS.length) % CHARS.length;
+  btns[i].focus(); mostra(i, true);
+});
+$('#ci-prev').addEventListener('click', () => { parar(); mostra(ativo - 1, true); });
+$('#ci-next').addEventListener('click', () => { parar(); mostra(ativo + 1, true); });
+let snapT = 0;
+lineup.addEventListener('scroll', () => {
+  if (WIDE()) return;
+  clearTimeout(snapT);
+  snapT = setTimeout(() => {
+    const mid = lineup.scrollLeft + lineup.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    btns.forEach((b, i) => { const d = Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+    if (best !== ativo) mostra(best, false);
+  }, 90);
+}, { passive: true });
+if (!WIDE()) $('#chars-hint').textContent = 'Deslize para os lados para conhecer cada um.';
+function autoplay() { if (tocou || REDUCE || !WIDE()) return; clearInterval(timer); timer = setInterval(() => { if (!tocou) mostra(ativo + 1, false); }, 3800); }
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (ativo < 0) mostra(6, true); autoplay(); } else clearInterval(timer); }, { threshold: 0.35 }).observe(stage);
+} else mostra(6, false);
+
+/* ---------- calendário da temporada ---------- */
+const hoje = ymd(new Date());
+[[2027, 0], [2027, 1], [2027, 2]].forEach(([y, m]) => {
+  const box = el('div', 'month');
+  const h = el('h3', '', MESES[m][0].toUpperCase() + MESES[m].slice(1)); h.append(el('small', '', String(y)));
+  const dows = el('div', 'dows'); 'DSTQQSS'.split('').forEach((d) => dows.append(el('span', '', d)));
+  const days = el('div', 'days');
+  const first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+  for (let i = 0; i < first; i++) days.append(el('span'));
+  for (let d = 1; d <= n; d++) {
+    const k = `${y}-${pad(m + 1)}-${pad(d)}`, wd = new Date(y, m, d).getDay();
+    if (SESSOES.includes(k)) {
+      const a = el('a', 'd', String(d)); a.href = EVENTIM; a.target = '_blank'; a.rel = 'noopener';
+      const marca = k === SESSOES[0] ? 'estreia' : k === SESSOES[SESSOES.length - 1] ? 'última sessão' : '';
+      a.setAttribute('aria-label', `Comprar ingresso: ${DIAS[wd]}, ${d} de ${MESES[m]} de ${y}, 14h30${marca ? ' (' + marca + ')' : ''}`);
+      if (marca) a.classList.add('mark');
+      if (k < hoje) a.style.opacity = '.45';
+      days.append(a);
+    } else if (CARNAVAL.includes(k)) { const s = el('span', 'd carn', String(d)); s.title = 'Carnaval: sem sessão'; days.append(s); }
+    else days.append(el('span', 'd', String(d)));
+  }
+  box.append(h, dows, days); $('#months').append(box);
+});
+
+/* ---------- retratos: galeria que corre de lado ---------- */
+const fotos = $('#fotos'), track = $('#track'), lb = $('#lb');
+let atual = 0, extra = 0;
+FOTOS.forEach(([n, cap, ar], i) => {
+  const b = el('button', 'arch'); b.type = 'button';
+  b.style.setProperty('--ar', String(ar)); b.style.setProperty('--dy', `${[0, 34, -22, 18, -30, 26][i % 6]}px`);
+  b.setAttribute('aria-label', `Ampliar foto: ${cap}`);
+  const fr = el('span', 'arch-img'); const img = el('img'); img.src = `assets/g-${n}-s.jpg`; img.alt = cap; img.loading = 'lazy'; img.decoding = 'async'; fr.append(img);
+  const lg = el('span'); lg.append(el('b', '', `Nº ${pad(i + 1)}`), cap);
+  b.append(fr, lg); b.addEventListener('click', () => abre(i)); track.append(b);
+});
+function galeriaMedidas() {
+  if (WIDE() && !REDUCE) { extra = Math.max(0, track.scrollWidth - window.innerWidth); fotos.style.height = (window.innerHeight + extra) + 'px'; }
+  else { extra = 0; fotos.style.height = ''; track.style.transform = ''; }
+}
+function galeriaRola() {
+  if (!extra) return;
+  const r = fotos.getBoundingClientRect(), p = clamp(-r.top / (fotos.offsetHeight - window.innerHeight), 0, 1);
+  track.style.transform = `translate3d(${(-p * extra).toFixed(1)}px,0,0)`;
+}
+function abre(i) {
+  atual = (i + FOTOS.length) % FOTOS.length;
+  const [n, cap] = FOTOS[atual];
+  $('#lb-img').src = `assets/g-${n}.jpg`; $('#lb-img').alt = cap; $('#lb-cap').textContent = cap;
+  if (!lb.open) { if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', ''); }
+}
+const fecha = () => { if (typeof lb.close === 'function') lb.close(); else lb.removeAttribute('open'); };
+$('#lb-close').addEventListener('click', fecha);
+$('#lb-prev').addEventListener('click', () => abre(atual - 1));
+$('#lb-next').addEventListener('click', () => abre(atual + 1));
+lb.addEventListener('click', (e) => { if (e.target === lb) fecha(); });
+lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') abre(atual + 1); if (e.key === 'ArrowLeft') abre(atual - 1); });
+
+/* ---------- programa (ficha técnica) ---------- */
+FICHA.forEach(([f, n]) => { const d = el('div'); d.append(el('dt', '', f), el('dd', '', n)); $('#credits').append(d); });
+
+/* ---------- o fio da Tecelã: costura a página conforme a rolagem ---------- */
+const fio = $('#fio'), fioP = $('#fio-p'), fioC = $('#fio-c'), main = $('#main');
+let fioLen = 0, fioIni = 0, fioFim = 0, fioVivo = false;
+function montaFio() {
+  const W = document.documentElement.clientWidth, margem = (W - Math.min(1200, W)) / 2;
+  fioVivo = margem >= 56;
+  if (!fioVivo) { fio.style.display = 'none'; return; }
+  fio.style.display = '';
+  const mt = main.getBoundingClientRect().top + window.scrollY, H = main.offsetHeight;
+  fio.setAttribute('width', W); fio.setAttribute('height', H); fio.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const secs = ['historia', 'personagens', 'temporada', 'fotos', 'ficha', 'ingressos'].map((id) => { const r = $('#' + id).getBoundingClientRect(); return { a: r.top + window.scrollY - mt, b: r.bottom + window.scrollY - mt }; });
+  const xs = [margem * 0.5, W - margem * 0.5], amp = margem * 0.28;
+  let d = '', lado = 0;
+  secs.forEach((s, i) => {
+    const x = xs[lado], y0 = s.a + 70, y1 = s.b - 70;
+    if (i === 0) d += `M ${x.toFixed(1)} ${(s.a + 10).toFixed(1)} L ${x.toFixed(1)} ${y0.toFixed(1)}`;
+    else { const px0 = xs[1 - lado], yb = s.a - 70; d += ` C ${px0.toFixed(1)} ${(yb + 90).toFixed(1)} ${x.toFixed(1)} ${(y0 - 90).toFixed(1)} ${x.toFixed(1)} ${y0.toFixed(1)}`; }
+    const passos = Math.max(1, Math.round((y1 - y0) / 260));
+    for (let k = 1; k <= passos; k++) { const ya = y0 + (y1 - y0) * (k - 0.5) / passos, yb = y0 + (y1 - y0) * k / passos, o = (k % 2 ? 1 : -1) * amp; d += ` Q ${(x + o).toFixed(1)} ${ya.toFixed(1)} ${x.toFixed(1)} ${yb.toFixed(1)}`; }
+    lado = 1 - lado;
+  });
+  fioP.setAttribute('d', d);
+  fioLen = fioP.getTotalLength();
+  fioP.style.strokeDasharray = `${fioLen} ${fioLen}`;
+  fioIni = mt + secs[0].a; fioFim = mt + secs[secs.length - 1].b;
+  fioRola();
+}
+function fioRola() {
+  if (!fioVivo || !fioLen) return;
+  const p = REDUCE ? 1 : clamp((window.scrollY + window.innerHeight * 0.62 - fioIni) / (fioFim - fioIni), 0, 1);
+  fioP.style.strokeDashoffset = String(fioLen * (1 - p));
+  const pt = fioP.getPointAtLength(fioLen * p);
+  fioC.setAttribute('cx', pt.x.toFixed(1)); fioC.setAttribute('cy', pt.y.toFixed(1));
+  fioC.style.opacity = p > 0.002 && p < 0.998 ? '1' : '0';
+}
+
+/* ---------- rolagem e redimensionamento ---------- */
+let pend = false;
+function aoRolar() {
+  if (pend) return; pend = true;
+  requestAnimationFrame(() => { pend = false; nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - 90); galeriaRola(); fioRola(); });
+}
+window.addEventListener('scroll', aoRolar, { passive: true });
+function remonta() { galeriaMedidas(); montaFio(); galeriaRola(); aoRolar(); }
+remonta();
+window.addEventListener('load', remonta);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(remonta);
+let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { montaCena(); alturas(); remonta(); }, 150); });
+if ('ResizeObserver' in window) { let ro = 0, ultimaAltura = 0; new ResizeObserver(() => { const h = main.offsetHeight; if (Math.abs(h - ultimaAltura) < 2) return; ultimaAltura = h; clearTimeout(ro); ro = setTimeout(remonta, 120); }).observe(main); }
+})();
+</script>
+</body>
+</html>
